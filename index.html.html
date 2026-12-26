@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementasi Asas Desentralisasi dan Kewenangan Daerah Otonom dalam Penanganan Banjir Rob serta Pengelolaan Sampah Pesisir Kota Semarang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            50: '#fdf2f4',
+                            100: '#fce7eb',
+                            200: '#f9d0d9',
+                            300: '#f4a8b8',
+                            400: '#ec748f',
+                            500: '#df4468',
+                            600: '#c8244b',
+                            700: '#a8183b',
+                            800: '#8c1634',
+                            900: '#781630',
+                            950: '#450717',
+                        },
+                        crimson: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#e11d48',
+                            600: '#be123c',
+                            700: '#9f1239',
+                            800: '#881337',
+                        },
+                        sand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar & transisi halus */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf2f4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c8244b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #781630;
+        }
+        .section-panel {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .section-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .wave-pattern {
+            background-image: radial-gradient(circle at 20% 50%, rgba(225, 29, 72, 0.22) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 45%);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease-out;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+        }
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-maroon-700 selection:text-white">
+
+    <!-- Top Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-40 bg-maroon-950 text-white shadow-md px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson-500 to-maroon-700 flex items-center justify-center shadow">
+                <i class="fa-solid fa-water text-white text-base"></i>
+            </div>
+            <div>
+                <span class="text-[11px] uppercase tracking-wider text-rose-200 font-semibold block leading-none">Hukum & Pesisir</span>
+                <span class="font-display font-bold text-sm leading-tight">Tata Kelola Pesisir Semarang</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="text-right">
+                <span class="text-[10px] text-rose-200 block">Progres</span>
+                <span id="mobile-progress-text" class="text-xs font-bold text-sand-400">0%</span>
+            </div>
+            <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi Modul" class="p-2.5 rounded-xl bg-maroon-900 hover:bg-maroon-800 text-white transition">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Overlay Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-maroon-950 text-slate-100 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none shrink-0">
+            <div class="p-5 overflow-y-auto flex-1">
+                <!-- Brand / Logo -->
+                <div class="flex items-center justify-between mb-6 pb-5 border-b border-maroon-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-crimson-500 via-maroon-600 to-maroon-800 flex items-center justify-center shadow-lg shadow-crimson-500/20 shrink-0">
+                            <i class="fa-solid fa-scale-balanced text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-crimson-500/20 text-rose-200 border border-crimson-500/30 mb-1">MODUL DIGITAL</span>
+                            <h2 class="font-display font-bold text-sm text-white leading-snug">Tata Kelola Pesisir & Desentralisasi</h2>
+                        </div>
+                    </div>
+                    <button id="close-sidebar-btn" class="lg:hidden p-2 rounded-lg text-rose-300 hover:text-white hover:bg-maroon-900">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Learning Progress Bar -->
+                <div class="bg-maroon-900/90 border border-maroon-800 rounded-2xl p-3.5 mb-6">
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="text-rose-100 font-medium flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-line text-amber-300"></i> Progres Belajar
+                        </span>
+                        <span id="sidebar-progress-text" class="font-bold text-sand-400">0%</span>
+                    </div>
+                    <div class="w-full h-2 bg-maroon-950 rounded-full overflow-hidden">
+                        <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-crimson-500 to-sand-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-status-label" class="text-[11px] text-rose-200/80 mt-2">Mulai jelajahi seluruh bagian modul.</p>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="space-y-1.5" aria-label="Navigasi Modul">
+                    <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-rose-300/70 mb-2">Daftar Bagian</p>
+
+                    <button data-target="sec-sampul" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium transition-all bg-maroon-700 text-white shadow-md">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-book-open w-4 text-center"></i>
+                            <span>Sampul & Pengantar</span>
+                        </span>
+                        <i class="fa-solid fa-circle-check text-xs check-icon text-sand-300"></i>
+                    </button>
+
+                    <button data-target="sec-pretest" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                        <span class="flex items-center gap-3">
+                            <i class="fa-solid fa-clipboard-question w-4 text-center text-sand-400"></i>
+                            <span>Pre-Test Diagnostik</span>
+                        </span>
+                        <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                    </button>
+
+                    <div class="pt-2 pb-1">
+                        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-rose-300/70 mb-1.5">Materi Inti (4 Bab)</p>
+                        <div class="space-y-1">
+                            <button data-target="sec-bab1" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <span class="w-5 h-5 rounded-md bg-maroon-800 text-[11px] font-bold flex items-center justify-center text-rose-200 shrink-0">1</span>
+                                    <span class="truncate">Urgensi Rob & Sampah</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+
+                            <button data-target="sec-bab2" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <span class="w-5 h-5 rounded-md bg-maroon-800 text-[11px] font-bold flex items-center justify-center text-rose-200 shrink-0">2</span>
+                                    <span class="truncate">Landasan Hukum</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+
+                            <button data-target="sec-bab3" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <span class="w-5 h-5 rounded-md bg-maroon-800 text-[11px] font-bold flex items-center justify-center text-rose-200 shrink-0">3</span>
+                                    <span class="truncate">Peta Batas Kewenangan</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+
+                            <button data-target="sec-bab4" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <span class="w-5 h-5 rounded-md bg-maroon-800 text-[11px] font-bold flex items-center justify-center text-rose-200 shrink-0">4</span>
+                                    <span class="truncate">Partisipasi Masyarakat</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-rose-300/70 mb-1.5">Aplikasi & Evaluasi</p>
+                        <div class="space-y-1">
+                            <button data-target="sec-simulator" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-solid fa-compass-drafting w-4 text-center text-rose-300"></i>
+                                    <span class="truncate">Simulator Kewenangan</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+
+                            <button data-target="sec-pengaduan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-solid fa-bullhorn w-4 text-center text-sand-400"></i>
+                                    <span class="truncate">Alur Pengaduan Warga</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+
+                            <button data-target="sec-kuis" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-medium text-rose-100 hover:bg-maroon-900 hover:text-white transition-all">
+                                <span class="flex items-center gap-3">
+                                    <i class="fa-solid fa-award w-4 text-center text-amber-300"></i>
+                                    <span>Kuis Evaluasi Akhir</span>
+                                </span>
+                                <i class="fa-regular fa-circle text-xs check-icon text-rose-400/60"></i>
+                            </button>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-maroon-800/80 bg-maroon-950/90 text-[11px] text-rose-200/80">
+                <p class="font-semibold text-white">Fakultas Hukum</p>
+                <p>Universitas Wahid Hasyim Semarang</p>
+                <p class="text-rose-300/60 mt-0.5">Periode Akademik 2026/2027</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-10 py-6 lg:py-10">
+
+            <!-- ========================================================= -->
+            <!-- SECTION 1: SAMPUL & PENGANTAR                             -->
+            <!-- ========================================================= -->
+            <section id="sec-sampul" class="section-panel active space-y-8">
+                <!-- Hero Cover Card -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#450717] via-[#781630] to-[#9f1239] text-white p-6 sm:p-10 shadow-xl wave-pattern">
+                    <!-- Decorative SVG Wave -->
+                    <svg class="absolute bottom-0 left-0 w-full opacity-15 pointer-events-none" viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 96L60 85.3C120 75 240 53 360 58.7C480 64 600 96 720 106.7C840 117 960 107 1080 90.7C1200 75 1320 53 1380 42.7L1440 32V160H1380C1320 160 1200 160 1080 160C960 160 840 160 720 160C600 160 480 160 360 160C240 160 120 160 60 160H0V96Z" fill="#ffffff"/>
+                    </svg>
+
+                    <div class="relative z-10">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sand-500/20 text-sand-200 border border-sand-400/30">
+                                Kota Semarang • 2026/2027
+                            </span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-tight text-white mb-4">
+                            Implementasi Asas Desentralisasi dan Kewenangan Daerah Otonom dalam Penanganan Banjir Rob serta Pengelolaan Sampah Pesisir Kota Semarang
+                        </h1>
+
+                        <p class="text-rose-100 text-sm sm:text-base max-w-3xl leading-relaxed mb-8">
+                            Panduan praktis, visual, dan aplikatif bagi mahasiswa serta masyarakat pesisir untuk memahami batas kewenangan pemerintah dalam menangani banjir rob dan sampah pesisir agar pengawasan publik serta penyampaian aspirasi berjalan tepat sasaran.
+                        </p>
+
+                        <!-- Metadata Penyusun & Institusi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Penyusun</span>
+                                <p class="text-sm font-bold text-white mt-0.5">Dhea Rachma Vellisya</p>
+                                <p class="text-xs text-rose-200">NIM 25107011089</p>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Pembimbing</span>
+                                <p class="text-sm font-bold text-white mt-0.5">Dr. Muhammad Ikhsan, S.Farm., SH., MH.</p>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Institusi</span>
+                                <p class="text-sm font-bold text-white mt-0.5">Fakultas Hukum</p>
+                                <p class="text-xs text-rose-200">Universitas Wahid Hasyim Semarang</p>
+                            </div>
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold block">Periode Akademik</span>
+                                <p class="text-sm font-bold text-white mt-0.5">2026/2027</p>
+                                <p class="text-xs text-rose-200">Semester Ganjil</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-7 flex flex-wrap gap-3">
+                            <button onclick="navigateTo('sec-pretest')" class="px-5 py-3 rounded-xl bg-sand-500 hover:bg-sand-600 text-maroon-950 font-bold text-sm shadow-lg shadow-sand-500/25 transition flex items-center gap-2">
+                                <span>Mulai Pre-Test Diagnostik</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="navigateTo('sec-bab1')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Langsung ke Materi Bab 1</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latar Belakang & Peta Konsep Interaktif -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-maroon-50 text-maroon-800 text-xs font-bold">
+                            <i class="fa-solid fa-circle-info"></i> Latar Belakang Permasalahan
+                        </div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                            Mengapa Pemahaman Batas Kewenangan Pesisir Sangat Penting?
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Kawasan pesisir Kota Semarang—khususnya <strong class="text-slate-800">Kecamatan Semarang Utara, Genuk, dan Tugu</strong>—menghadapi dua persoalan lingkungan yang saling berkaitan erat: <strong class="text-maroon-800">banjir rob</strong> (pasang air laut) dan <strong class="text-crimson-700">penumpukan sampah pesisir</strong>. Sampah yang menumpuk di aliran sungai maupun pesisir kerap menyumbat saluran drainase serta mengganggu kinerja rumah pompa pengendali banjir.
+                        </p>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Dalam sistem pemerintahan daerah berdasarkan <strong class="text-slate-800">asas desentralisasi</strong> (Pasal 1 angka 8 UU No. 23 Tahun 2014), Pemerintah Kota Semarang memiliki wewenang mengatur dan mengurus urusan pemerintahan konkuren di bidang Pekerjaan Umum/Penataan Ruang serta Lingkungan Hidup. Namun, dalam bingkai Negara Kesatuan (<strong class="text-slate-800">Pasal 18 UUD NRI Tahun 1945</strong>), kewenangan Pemkot Semarang memiliki garis batas yang tegas terhadap wewenang Pemerintah Provinsi Jawa Tengah dan Pemerintah Pusat.
+                        </p>
+                        <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-sand-600 text-lg mt-0.5"></i>
+                            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                                <strong>Dampak Ketidaktahuan Publik:</strong> Masyarakat dan mahasiswa sering kali keliru mengalamatkan keluhan atau aspirasi—misalnya menuntut Pemkot untuk proyek tanggul laut nasional, atau sebaliknya melapor ke pusat untuk saluran drainase lingkungan. Panduan digital ini hadir menjembatani literasi hukum tersebut secara praktis dan visual.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tujuan Pembelajaran & Peta Konsep Interaktif -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-crimson-50 text-crimson-700 text-xs font-bold mb-3">
+                                <i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran Modul
+                            </div>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-4">
+                                Capaian Pemahaman Pembaca
+                            </h3>
+                            <ul class="space-y-3.5 text-sm text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-maroon-100 text-maroon-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span>Menganalisis keterkaitan ekologis antara penumpukan sampah pesisir dengan terhambatnya drainase dan rumah pompa banjir rob di Semarang.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-maroon-100 text-maroon-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span>Memahami dasar konstitusional dan undang-undang terkait asas desentralisasi serta pengelolaan lingkungan pesisir.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-maroon-100 text-maroon-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span>Membedakan secara tepat garis batas kewenangan antara <strong>Pemerintah Pusat, Pemprov Jawa Tengah, dan Pemkot Semarang</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-6 h-6 rounded-full bg-maroon-100 text-maroon-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                    <span>Mampu menyalurkan pengaduan dan melakukan pengawasan publik melalui kanal resmi yang tepat sasaran.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Concept Map Box -->
+                        <div class="rounded-2xl bg-maroon-950 text-white p-4">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Peta Konsep Interaktif (Klik Node)</p>
+                                <span class="text-[10px] text-rose-200/70"><i class="fa-solid fa-hand-pointer mr-1"></i>Navigasi Cepat</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 text-xs text-center">
+                                <button onclick="navigateTo('sec-bab1')" class="w-full py-2 px-3 rounded-xl bg-maroon-800 hover:bg-maroon-700 border border-maroon-600 font-semibold transition">
+                                    Bab 1: Masalah Pesisir (Rob & Sampah Semarang)
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-rose-300"></i>
+                                <button onclick="navigateTo('sec-bab2')" class="w-full py-2 px-3 rounded-xl bg-crimson-800 hover:bg-crimson-700 border border-crimson-600 font-semibold transition">
+                                    Bab 2: Asas Desentralisasi (Pasal 18 UUD 1945 & UU 23/2014)
+                                </button>
+                                <i class="fa-solid fa-arrow-down text-sand-400"></i>
+                                <div onclick="navigateTo('sec-bab3')" class="grid grid-cols-3 gap-1.5 w-full cursor-pointer group">
+                                    <div class="py-1.5 px-1 rounded-lg bg-maroon-900 group-hover:bg-maroon-800 border border-maroon-700 text-[11px] transition">Pusat</div>
+                                    <div class="py-1.5 px-1 rounded-lg bg-maroon-900 group-hover:bg-maroon-800 border border-maroon-700 text-[11px] transition">Prov. Jateng</div>
+                                    <div class="py-1.5 px-1 rounded-lg bg-maroon-900 group-hover:bg-maroon-800 border border-maroon-700 text-[11px] transition">Pemkot Smg</div>
+                                </div>
+                                <i class="fa-solid fa-arrow-down text-amber-300"></i>
+                                <button onclick="navigateTo('sec-pengaduan')" class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 font-semibold text-amber-200 transition">
+                                    Bab 4 & Aduan: Pengawasan Publik Tepat Sasaran
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 2: PRE-TEST DIAGNOSTIK                            -->
+            <!-- ========================================================= -->
+            <section id="sec-pretest" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-sand-100 text-amber-800 text-xs font-bold mb-2">
+                                <i class="fa-solid fa-stethoscope mr-1.5"></i>Diagnostik Awal Pemahaman
+                            </span>
+                            <h2 class="font-display font-bold text-2xl text-slate-900">Pre-Test: Kewenangan Pesisir & Desentralisasi</h2>
+                            <p class="text-sm text-slate-600 mt-1">Jawab 5 pertanyaan berikut untuk mengukur pengetahuan awal Anda sebelum mempelajari materi inti.</p>
+                        </div>
+                        <div id="pretest-badge" class="px-4 py-2 rounded-2xl bg-maroon-50 text-maroon-800 text-xs font-bold border border-maroon-200">
+                            5 Soal Pilihan Ganda
+                        </div>
+                    </div>
+
+                    <div id="pretest-container" class="mt-6 space-y-6">
+                        <!-- Soal Pre-Test di-render lewat JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                        <button id="submit-pretest-btn" onclick="submitPretest()" class="px-6 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Periksa Hasil Pre-Test</span>
+                        </button>
+                        <button onclick="navigateTo('sec-bab1')" class="px-5 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-sm transition flex items-center gap-2">
+                            <span>Lanjut ke Bab 1</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Hasil Pre-Test -->
+                    <div id="pretest-result" class="hidden mt-6 p-5 rounded-2xl bg-maroon-50 border border-maroon-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-maroon-700">Skor Diagnostik Awal Anda</p>
+                                <p id="pretest-score-display" class="font-display font-extrabold text-3xl text-maroon-950 mt-1">0 / 100</p>
+                                <p id="pretest-feedback-text" class="text-sm text-slate-700 mt-1"></p>
+                            </div>
+                            <button onclick="resetPretest()" class="px-4 py-2 rounded-xl bg-white border border-maroon-300 text-maroon-800 text-xs font-bold hover:bg-maroon-100 transition self-start sm:self-center">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Pre-Test
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 3: MATERI BAB 1                                   -->
+            <!-- ========================================================= -->
+            <section id="sec-bab1" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-maroon-100 text-maroon-800 text-xs font-bold mb-2">BAB 1 • KONDISI EMPIRIS PESISIR</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Urgensi Banjir Rob & Sampah Pesisir di Kota Semarang</h2>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Wilayah pesisir utara Kota Semarang memiliki karakteristik topografi landai dan mengalami fenomena penurunan muka tanah (<em>land subsidence</em>) sekaligus kenaikan muka air laut. Kondisi ini menjadikan banjir pasang air laut (rob) sebagai ancaman rutin bagi aktivitas sosial, ekonomi, dan kesehatan lingkungan masyarakat pesisir.
+                    </p>
+
+                    <!-- 3 Wilayah Terdampak Utama -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-crimson-700"></i> Tiga Kecamatan Pesisir Fokus Kajian
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="rounded-2xl p-5 bg-gradient-to-b from-maroon-50 to-white border border-maroon-200">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-800 text-white flex items-center justify-center font-bold mb-3">
+                                    <i class="fa-solid fa-anchor"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-base text-maroon-950">1. Semarang Utara</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Kawasan padat permukiman pesisir, pelabuhan, dan muara sungai (seperti Banjir Kanal Barat & Kali Semarang) yang sangat rentan terhadap limpasan rob dan akumulasi sampah kiriman hulu maupun pesisir.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl p-5 bg-gradient-to-b from-crimson-50 to-white border border-crimson-200">
+                                <div class="w-10 h-10 rounded-xl bg-crimson-700 text-white flex items-center justify-center font-bold mb-3">
+                                    <i class="fa-solid fa-industry"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-base text-crimson-900">2. Genuk</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Kawasan industri, jalur logistik Pantura, dan permukiman (Trimulyo, Terboyo, Sriwulan) yang kerap tergenang rob berkepanjangan akibat terhambatnya aliran sistem polder dan Kali Tenggang/Sringin.
+                                </p>
+                            </div>
+
+                            <div class="rounded-2xl p-5 bg-gradient-to-b from-amber-50 to-white border border-amber-200">
+                                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold mb-3">
+                                    <i class="fa-solid fa-water"></i>
+                                </div>
+                                <h4 class="font-display font-bold text-base text-amber-950">3. Tugu</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                                    Kawasan pesisir barat Semarang (Mangkang, Mangunharjo, Tugurejo) dengan ekosistem tambak dan mangrove yang menghadapi abrasi, rob, serta timbulan sampah plastik di muara sungai.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagram Hubungan Sampah Pesisir & Rumah Pompa -->
+                    <div class="rounded-2xl bg-maroon-950 text-white p-6">
+                        <h3 class="font-display font-bold text-lg text-sand-300 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-link"></i> Lingkaran Masalah: Sampah Pesisir & Kegagalan Sistem Pompa
+                        </h3>
+                        <p class="text-xs sm:text-sm text-rose-100 mb-5">
+                            Banjir rob di Semarang tidak berdiri sendiri; buruknya pengelolaan sampah memperparah durasi dan ketinggian genangan melalui rantai sebab-akibat 4 tahap berikut:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="p-4 rounded-xl bg-maroon-900/90 border border-maroon-800 hover:border-sand-400 transition">
+                                <span class="text-xs font-bold text-sand-400">TAHAP 1</span>
+                                <h4 class="font-bold text-sm mt-1">Timbulan Sampah</h4>
+                                <p class="text-xs text-rose-100/90 mt-1">Sampah domestik rumah tangga & sampah terbawa arus laut menumpuk di bibir pantai serta muara kali.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-maroon-900/90 border border-maroon-800 hover:border-rose-400 transition">
+                                <span class="text-xs font-bold text-rose-300">TAHAP 2</span>
+                                <h4 class="font-bold text-sm mt-1">Penyumbatan Drainase</h4>
+                                <p class="text-xs text-rose-100/90 mt-1">Sampah plastik dan sedimen menyumbat saluran drainase sekunder dan pintu-pintu air polder.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-maroon-900/90 border border-maroon-800 hover:border-amber-300 transition">
+                                <span class="text-xs font-bold text-amber-300">TAHAP 3</span>
+                                <h4 class="font-bold text-sm mt-1">Gangguan Rumah Pompa</h4>
+                                <p class="text-xs text-rose-100/90 mt-1">Sampah menyangkut pada saringan (<em>trash rack</em>) hingga merusak turbin rumah pompa pengendali banjir.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-maroon-900/90 border border-maroon-800 hover:border-rose-300 transition">
+                                <span class="text-xs font-bold text-rose-300">TAHAP 4</span>
+                                <h4 class="font-bold text-sm mt-1">Genangan Rob Meluas</h4>
+                                <p class="text-xs text-rose-100/90 mt-1">Air pasang laut dan limpasan hujan gagal dipompa keluar ke laut, menyebabkan rob sulit surut.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi Antar Bab -->
+                    <div class="pt-4 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-pretest')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Pre-Test
+                        </button>
+                        <button onclick="navigateTo('sec-bab2')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold transition">
+                            Bab 2: Landasan Hukum <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 4: MATERI BAB 2                                   -->
+            <!-- ========================================================= -->
+            <section id="sec-bab2" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-crimson-100 text-crimson-800 text-xs font-bold mb-2">BAB 2 • KERANGKA YURIDIS</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Landasan Hukum & Asas Desentralisasi</h2>
+                    </div>
+
+                    <!-- Pilar Konstitusional & UU Pemda -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-maroon-50/70 border border-maroon-200 space-y-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-maroon-800 text-white text-xs font-bold">Konstitusi</span>
+                                <h3 class="font-display font-bold text-base text-maroon-950">Pasal 18 UUD NRI Tahun 1945</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                Negara Kesatuan Republik Indonesia dibagi atas daerah-daerah provinsi dan daerah provinsi itu dibagi atas kabupaten dan kota yang mengatur dan mengurus sendiri urusan pemerintahan menurut <strong>asas otonomi dan tugas pembantuan</strong>. Artinya, otonomi daerah berada dalam bingkai Negara Kesatuan sehingga tetap terdapat hierarki dan batas kewenangan antartingkatan pemerintahan.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-crimson-50/70 border border-crimson-200 space-y-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-crimson-700 text-white text-xs font-bold">UU Pemda</span>
+                                <h3 class="font-display font-bold text-base text-crimson-950">Pasal 1 angka 8 UU No. 23 Tahun 2014</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>Asas Desentralisasi</strong> adalah penyerahan Urusan Pemerintahan oleh Pemerintah Pusat kepada daerah otonom berdasarkan Asas Otonomi. Melalui asas ini, Pemerintah Kota Semarang diberi kewenangan mengurus <strong>urusan pemerintahan konkuren</strong> (urusan yang dibagi antara Pusat, Provinsi, dan Kabupaten/Kota), khususnya bidang <strong>Pekerjaan Umum dan Penataan Ruang</strong> serta bidang <strong>Lingkungan Hidup</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Interaktif Peraturan Perundang-undangan Sektoral & Daerah -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-lg text-slate-900">Instrumen Hukum Sektoral & Peraturan Daerah Terkait</h3>
+                            <span class="text-xs text-crimson-700 font-semibold"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik untuk detail</span>
+                        </div>
+                        <div class="space-y-3">
+                            <!-- Accordion Item 1 -->
+                            <div class="accordion-item open rounded-2xl border border-slate-200 overflow-hidden transition">
+                                <button onclick="toggleAccordion(this)" class="w-full p-4 bg-slate-50 hover:bg-maroon-50/60 flex items-center justify-between gap-3 text-left transition">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-3 py-1 rounded-xl bg-maroon-950 text-white font-bold text-xs shrink-0">UU No. 32 Tahun 2009</span>
+                                        <strong class="text-xs sm:text-sm text-slate-900">Perlindungan dan Pengelolaan Lingkungan Hidup (PPLH)</strong>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-down accordion-chevron text-slate-500 transition-transform duration-300"></i>
+                                </button>
+                                <div class="accordion-content bg-white px-4">
+                                    <p class="py-3.5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                                        Menegaskan tanggung jawab pemerintah dan pemerintah daerah dalam pencegahan pencemaran serta kerusakan lingkungan (termasuk ekosistem pesisir), instrumen pencegahan pencemaran, serta menjamin hak masyarakat atas lingkungan hidup yang baik dan sehat maupun hak untuk berperan serta dalam pengawasan.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 2 -->
+                            <div class="accordion-item rounded-2xl border border-slate-200 overflow-hidden transition">
+                                <button onclick="toggleAccordion(this)" class="w-full p-4 bg-slate-50 hover:bg-maroon-50/60 flex items-center justify-between gap-3 text-left transition">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-3 py-1 rounded-xl bg-maroon-800 text-white font-bold text-xs shrink-0">UU No. 18 Tahun 2008</span>
+                                        <strong class="text-xs sm:text-sm text-slate-900">Pengelolaan Sampah</strong>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-down accordion-chevron text-slate-500 transition-transform duration-300"></i>
+                                </button>
+                                <div class="accordion-content bg-white px-4">
+                                    <p class="py-3.5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                                        Mengatur pembagian tugas antara pemerintah pusat, pemerintah provinsi, dan pemerintah kabupaten/kota dalam penyelenggaraan pengelolaan sampah yang berwawasan lingkungan, meliputi pengurangan sampah dari sumber (3R) dan penanganan sampah (pemilahan, pengumpulan, pengangkutan, pengolahan, hingga pemrosesan akhir).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 3 -->
+                            <div class="accordion-item rounded-2xl border border-slate-200 overflow-hidden transition">
+                                <button onclick="toggleAccordion(this)" class="w-full p-4 bg-slate-50 hover:bg-maroon-50/60 flex items-center justify-between gap-3 text-left transition">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-3 py-1 rounded-xl bg-crimson-700 text-white font-bold text-xs shrink-0">UU No. 27/2007 jo. UU 1/2014</span>
+                                        <strong class="text-xs sm:text-sm text-slate-900">Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil</strong>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-down accordion-chevron text-slate-500 transition-transform duration-300"></i>
+                                </button>
+                                <div class="accordion-content bg-white px-4">
+                                    <p class="py-3.5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                                        Menjadi rujukan tata kelola kawasan pesisir, mitigasi bencana pesisir (rob dan abrasi), rehabilitasi ekosistem mangrove, serta zonasi ruang laut yang kewenangan lautnya (0–12 mil laut) berada pada Pemerintah Provinsi sesuai UU No. 23 Tahun 2014.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Accordion Item 4 -->
+                            <div class="accordion-item rounded-2xl border border-slate-200 overflow-hidden transition">
+                                <button onclick="toggleAccordion(this)" class="w-full p-4 bg-slate-50 hover:bg-maroon-50/60 flex items-center justify-between gap-3 text-left transition">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-3 py-1 rounded-xl bg-sand-500 text-maroon-950 font-bold text-xs shrink-0">Perda Kota Semarang</span>
+                                        <strong class="text-xs sm:text-sm text-slate-900">Perda RTRW Kota Semarang & Perda No. 6 Tahun 2012 tentang Pengelolaan Sampah</strong>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-down accordion-chevron text-slate-500 transition-transform duration-300"></i>
+                                </button>
+                                <div class="accordion-content bg-white px-4">
+                                    <p class="py-3.5 text-xs sm:text-sm text-slate-600 border-t border-slate-100 leading-relaxed">
+                                        Mengatur tata ruang kawasan lindung dan budidaya pesisir Kota Semarang, pengendalian sistem polder dan drainase lokal, larangan membuang sampah ke saluran air/sungai, serta pengenaan sanksi administratif maupun pidana ringan di wilayah Kota Semarang.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-bab1')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Bab 1
+                        </button>
+                        <button onclick="navigateTo('sec-bab3')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold transition">
+                            Bab 3: Peta Batas Kewenangan <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 5: MATERI BAB 3                                   -->
+            <!-- ========================================================= -->
+            <section id="sec-bab3" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-sand-100 text-amber-800 text-xs font-bold mb-2">BAB 3 • MATRIKS PEMBAGIAN KEWENANGAN</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Peta Pembagian Batas Kewenangan (Pusat, Provinsi Jateng, & Pemkot Semarang)</h2>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Berdasarkan Lampiran UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, berikut garis batas kewenangan yang tegas agar tidak terjadi tumpang tindih tanggung jawab:
+                        </p>
+                    </div>
+
+                    <!-- Filter Interaktif Level Pemerintahan -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500 mr-1">Filter Tampilan:</span>
+                        <button onclick="filterAuthority('all')" id="auth-btn-all" class="auth-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-maroon-900 text-white transition">Semua Level</button>
+                        <button onclick="filterAuthority('pusat')" id="auth-btn-pusat" class="auth-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pemerintah Pusat</button>
+                        <button onclick="filterAuthority('provinsi')" id="auth-btn-provinsi" class="auth-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pemprov Jawa Tengah</button>
+                        <button onclick="filterAuthority('kota')" id="auth-btn-kota" class="auth-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Pemkot Semarang</button>
+                    </div>
+
+                    <!-- 3 Kartu Utama Kewenangan -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Pemerintah Pusat -->
+                        <div data-level="pusat" class="authority-card rounded-2xl border-2 border-slate-800 bg-slate-50 p-5 flex flex-col justify-between transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">TINGKAT NASIONAL</span>
+                                    <i class="fa-solid fa-landmark text-slate-800 text-lg"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-lg text-slate-900 mb-3">Pemerintah Pusat</h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-slate-900 mt-1"></i>
+                                        <span><strong>Kebijakan & Norma Nasional:</strong> Penetapan standar nasional pengendalian banjir dan pengelolaan sampah.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-slate-900 mt-1"></i>
+                                        <span><strong>Infrastruktur Pesisir Strategis:</strong> Pembangunan proyek strategis nasional seperti Tanggul Laut Raksasa (<em>Giant Sea Wall</em> / Tol Semarang-Demak).</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-slate-900 mt-1"></i>
+                                        <span><strong>Sungai Strategis Nasional / Lintas Provinsi:</strong> Pengelolaan wilayah sungai strategis nasional (melalui BBWS Pemali Juana).</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-slate-900 mt-1"></i>
+                                        <span><strong>Pencemaran Lintas Batas:</strong> Pengendalian pencemaran pesisir/laut lintas provinsi & di atas 12 mil laut.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200 text-[11px] font-semibold text-slate-500">
+                                Instansi Pelaksana: Kementerian PUPR (BBWS Pemali Juana), KLHK, KKP.
+                            </div>
+                        </div>
+
+                        <!-- Pemerintah Provinsi Jawa Tengah -->
+                        <div data-level="provinsi" class="authority-card rounded-2xl border-2 border-maroon-800 bg-maroon-50/40 p-5 flex flex-col justify-between transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-lg bg-maroon-800 text-white text-xs font-bold">TINGKAT PROVINSI</span>
+                                    <i class="fa-solid fa-building-columns text-maroon-800 text-lg"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-lg text-maroon-950 mb-3">Pemprov Jawa Tengah</h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-maroon-800 mt-1"></i>
+                                        <span><strong>Wilayah Laut & Pesisir 0–12 Mil:</strong> Pengelolaan ruang laut, perizinan pemanfaatan ruang laut, serta rehabilitasi pesisir/mangrove kewenangan provinsi.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-maroon-800 mt-1"></i>
+                                        <span><strong>Sungai & Drainase Lintas Daerah:</strong> Pengelolaan sumber daya air dan jaringan drainase yang melintasi Kota Semarang dan Kabupaten Kendal/Demak.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-maroon-800 mt-1"></i>
+                                        <span><strong>Persampahan Regional:</strong> Fasilitasi dan koordinasi penanganan sampah lintas kabupaten/kota di kawasan Kedungsepur.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-maroon-800 mt-1"></i>
+                                        <span><strong>Pembinaan & Pengawasan:</strong> Supervisi atas penyelenggaraan urusan lingkungan hidup dan tata ruang tingkat kota.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-maroon-200 text-[11px] font-semibold text-maroon-800">
+                                Instansi Pelaksana: Dinas DKP Jateng, Dinas PUSDATARU Jateng, DLHK Jateng.
+                            </div>
+                        </div>
+
+                        <!-- Pemerintah Kota Semarang -->
+                        <div data-level="kota" class="authority-card rounded-2xl border-2 border-crimson-600 bg-crimson-50/50 p-5 flex flex-col justify-between transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-3 py-1 rounded-lg bg-crimson-700 text-white text-xs font-bold">OTONOMI DAERAH KOTA</span>
+                                    <i class="fa-solid fa-city text-crimson-700 text-lg"></i>
+                                </div>
+                                <h3 class="font-display font-extrabold text-lg text-crimson-950 mb-3">Pemkot Semarang</h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-crimson-700 mt-1"></i>
+                                        <span><strong>Pengelolaan Sampah Skala Kota:</strong> Pengangkutan, pembersihan sampah pesisir di daratan pantai, serta pengelolaan TPA Jatibarang & TPS3R.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-crimson-700 mt-1"></i>
+                                        <span><strong>Drainase Lokal & Rumah Pompa:</strong> Normalisasi saluran drainase lingkungan/sekunder serta operasional & pemeliharaan rumah pompa kota (misal Polder Banger, Kali Banger, Tanah Mas).</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-crimson-700 mt-1"></i>
+                                        <span><strong>Penataan Ruang Kota:</strong> Penyusunan dan pengendalian pemanfaatan ruang sesuai Perda RTRW Kota Semarang.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-check text-crimson-700 mt-1"></i>
+                                        <span><strong>Penegakan Perda:</strong> Penindakan pembuang sampah sembarangan di sungai/drainase kota oleh Satpol PP & DLH Kota.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-crimson-200 text-[11px] font-semibold text-crimson-800">
+                                Instansi Pelaksana: DPU Kota Semarang, DLH Kota Semarang, Satpol PP.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Matriks Perbandingan Cepat -->
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-maroon-950 text-white">
+                                    <th class="p-3.5 font-bold">Aspek / Objek</th>
+                                    <th class="p-3.5 font-bold">Pemerintah Pusat</th>
+                                    <th class="p-3.5 font-bold">Pemprov Jawa Tengah</th>
+                                    <th class="p-3.5 font-bold">Pemkot Semarang</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 bg-white">
+                                <tr class="hover:bg-maroon-50/40">
+                                    <td class="p-3.5 font-bold text-slate-900">Infrastruktur Pengendali Rob</td>
+                                    <td class="p-3.5 text-slate-600">Tanggul laut nasional & muara sungai strategis nasional.</td>
+                                    <td class="p-3.5 text-slate-600">Tanggul/sungai lintas Kab/Kota (misal batas Demak/Kendal).</td>
+                                    <td class="p-3.5 text-slate-600">Sistem polder lokal, rumah pompa kota, & drainase permukiman.</td>
+                                </tr>
+                                <tr class="hover:bg-maroon-50/40">
+                                    <td class="p-3.5 font-bold text-slate-900">Pengelolaan Sampah</td>
+                                    <td class="p-3.5 text-slate-600">Kebijakan nasional & bantuan teknologi pengolahan sampah skala besar.</td>
+                                    <td class="p-3.5 text-slate-600">Koordinasi pengelolaan sampah regional lintas daerah.</td>
+                                    <td class="p-3.5 text-slate-600">Operasional pengangkutan harian, pembersihan sampah pantai darat, & TPA kota.</td>
+                                </tr>
+                                <tr class="hover:bg-maroon-50/40">
+                                    <td class="p-3.5 font-bold text-slate-900">Wilayah Pesisir & Laut</td>
+                                    <td class="p-3.5 text-slate-600">Perairan laut di atas 12 mil & kawasan strategis nasional.</td>
+                                    <td class="p-3.5 text-slate-600">Perairan pesisir & laut 0–12 mil (zonasi RZWP3K/RTR Provinsi).</td>
+                                    <td class="p-3.5 text-slate-600">Wilayah daratan pesisir kecamatan (Semarang Utara, Genuk, Tugu).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pt-4 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-bab2')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Bab 2
+                        </button>
+                        <button onclick="navigateTo('sec-bab4')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold transition">
+                            Bab 4: Partisipasi Masyarakat <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 6: MATERI BAB 4                                   -->
+            <!-- ========================================================= -->
+            <section id="sec-bab4" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-maroon-100 text-maroon-800 text-xs font-bold mb-2">BAB 4 • PERAN AKTIF WARGA</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Partisipasi Masyarakat & Pengawasan Publik</h2>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Keberhasilan implementasi asas desentralisasi tidak hanya bergantung pada aparatur pemerintah, tetapi juga pada <strong>partisipasi aktif masyarakat</strong> sebagaimana dijamin dalam Pasal 70 UU No. 32 Tahun 2009 tentang PPLH dan Pasal 354 UU No. 23 Tahun 2014 tentang Pemerintahan Daerah.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-crimson-700 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-hands-holding-circle"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">1. Peran Preventif & Ekologis Warga</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-crimson-700 mt-1 text-xs"></i>
+                                    <span>Tidak membuang sampah rumah tangga ke selokan, sungai, maupun bibir pantai pesisir.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-crimson-700 mt-1 text-xs"></i>
+                                    <span>Mengaktifkan Bank Sampah dan TPS3R tingkat kelurahan di Semarang Utara, Genuk, dan Tugu untuk mengurangi timbulan sampah plastik.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-crimson-700 mt-1 text-xs"></i>
+                                    <span>Berpartisipasi dalam kerja bakti pembersihan saluran drainase lokal menjelang puncak pasang rob.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-maroon-800 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">2. Pengawasan Publik Berbasis Kewenangan</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-maroon-800 mt-1 text-xs"></i>
+                                    <span><strong>Hak Informasi:</strong> Warga berhak memperoleh informasi terkait jadwal operasional rumah pompa, anggaran drainase, serta status proyek tanggul.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-maroon-800 mt-1 text-xs"></i>
+                                    <span><strong>Advokasi Tepat Alamat:</strong> Menyampaikan pengaduan sesuai objek kewenangan (Kota, Provinsi, atau Pusat) agar laporan tidak tertahan secara birokratis.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-circle-dot text-maroon-800 mt-1 text-xs"></i>
+                                    <span><strong>Keterlibatan Musrenbang:</strong> Mengusulkan prioritas normalisasi saluran dan pengadaan bak sampah pesisir dalam Musrenbang Kelurahan/Kecamatan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-maroon-950 via-maroon-900 to-crimson-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-display font-bold text-base">Uji Kemampuan Analisis Anda!</h4>
+                            <p class="text-xs sm:text-sm text-rose-100 mt-0.5">Praktikkan pemahaman batas kewenangan pada studi kasus nyata di Simulator Kewenangan Desentralisasi.</p>
+                        </div>
+                        <button onclick="navigateTo('sec-simulator')" class="px-5 py-2.5 rounded-xl bg-sand-500 hover:bg-sand-600 text-maroon-950 font-bold text-sm shrink-0 transition">
+                            Buka Simulator <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-bab3')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Bab 3
+                        </button>
+                        <button onclick="navigateTo('sec-simulator')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold transition">
+                            Ke Simulator Kewenangan <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 7: SIMULATOR KEWENANGAN DESENTRALISASI            -->
+            <!-- ========================================================= -->
+            <section id="sec-simulator" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-crimson-100 text-crimson-800 text-xs font-bold mb-2">
+                                <i class="fa-solid fa-compass-drafting mr-1.5"></i>STUDI KASUS INTERAKTIF
+                            </span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Simulator Kewenangan Desentralisasi</h2>
+                            <p class="text-sm text-slate-600 mt-1">Pilih kasus lapangan di kawasan pesisir Semarang, lalu tentukan instansi mana yang memiliki kewenangan utama menanganinya.</p>
+                        </div>
+                        <div class="px-3.5 py-2 rounded-xl bg-maroon-50 border border-maroon-200 text-maroon-900 text-xs font-bold">
+                            Skenario Selesai: <span id="sim-completed-count">0</span> / 5
+                        </div>
+                    </div>
+
+                    <!-- Tab Pilihan Skenario -->
+                    <div id="sim-scenario-tabs" class="flex flex-wrap gap-2">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Kartu Skenario Aktif -->
+                    <div id="sim-active-card" class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7 space-y-5">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-bab4')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Bab 4
+                        </button>
+                        <button onclick="navigateTo('sec-pengaduan')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-semibold transition">
+                            Alur Pengaduan Warga <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 8: ALUR PENGADUAN WARGA KOTA SEMARANG             -->
+            <!-- ========================================================= -->
+            <section id="sec-pengaduan" class="section-panel space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-5">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-sand-100 text-amber-800 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-bullhorn mr-1.5"></i>PANDUAN ADVOKASI PUBLIK
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">Alur Pengaduan Warga Kota Semarang</h2>
+                        <p class="text-sm text-slate-600 mt-1">Ikuti 5 langkah sistematis ini saat menemukan saluran drainase tersumbat sampah, rumah pompa mati saat rob, atau tumpukan sampah pesisir.</p>
+                    </div>
+
+                    <!-- 5 Langkah Infografis -->
+                    <div class="space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 items-start">
+                            <div class="w-10 h-10 rounded-2xl bg-maroon-800 text-white font-display font-extrabold flex items-center justify-center shrink-0 shadow">1</div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Identifikasi Objek & Lokasi Kejadian</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Catat lokasi spesifik (Kelurahan, Kecamatan Semarang Utara/Genuk/Tugu, nama jalan/sungai/polder) dan tentukan jenis masalahnya: apakah drainase lokal/rumah pompa kota (kewenangan Pemkot), perairan laut/sungai lintas daerah (Pemprov), atau tanggul laut proyek nasional (Pusat).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 items-start">
+                            <div class="w-10 h-10 rounded-2xl bg-crimson-700 text-white font-display font-extrabold flex items-center justify-center shrink-0 shadow">2</div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Dokumentasi Bukti Visual & Waktu</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Ambil foto atau video singkat yang memperlihatkan kondisi sumbatan sampah, ketinggian air rob, atau kondisi rumah pompa disertai keterangan waktu (tanggal & jam) serta titik koordinat/patokan lokasi agar mudah diverifikasi petugas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 items-start">
+                            <div class="w-10 h-10 rounded-2xl bg-sand-500 text-maroon-950 font-display font-extrabold flex items-center justify-center shrink-0 shadow">3</div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Pilih Kanal Pengaduan Resmi Sesuai Kewenangan</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Sampaikan laporan melalui kanal resmi yang terhubung langsung dengan instansi berwenang (lihat daftar kanal resmi di bawah).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 items-start">
+                            <div class="w-10 h-10 rounded-2xl bg-maroon-700 text-white font-display font-extrabold flex items-center justify-center shrink-0 shadow">4</div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Simpan Nomor Tiket & Pantau Disposisi</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Setiap laporan digital akan menghasilkan nomor tiket/registrasi. Pantau status disposisi apakah sudah diteruskan ke Dinas Pekerjaan Umum (DPU), Dinas Lingkungan Hidup (DLH), atau instansi lintas tingkat.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="flex gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 items-start">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-display font-extrabold flex items-center justify-center shrink-0 shadow">5</div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Verifikasi Tindak Lanjut & Evaluasi</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Berikan tanggapan balik setelah petugas melakukan pembersihan sampah atau pengoperasian pompa. Jika belum ditangani melebihi batas waktu layanan, ajukan eskalasi melalui SP4N-LAPOR! atau Ombudsman RI Perwakilan Jawa Tengah.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Kanal Pengaduan Resmi -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-headset text-maroon-800"></i> Direktori Kanal Pengaduan Resmi
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-crimson-50 border border-crimson-200">
+                                <span class="text-[11px] font-bold uppercase text-crimson-700">Kewenangan Pemkot Semarang</span>
+                                <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">Lapor Semar / Call Center 112</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    Untuk aduan darurat banjir rob lokal, saluran drainase tersumbat, pengangkutan sampah menumpuk, dan operasional rumah pompa tingkat kota.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-maroon-50 border border-maroon-200">
+                                <span class="text-[11px] font-bold uppercase text-maroon-800">Teknis Infrastruktur & Kebersihan Kota</span>
+                                <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">DPU & Dinas Lingkungan Hidup (DLH) Kota Semarang</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    Pelaporan teknis normalisasi saluran air perkotaan (DPU) serta pengangkutan sampah pesisir daratan dan pelanggaran Perda Sampah (DLH).
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                                <span class="text-[11px] font-bold uppercase text-amber-800">Kewenangan Pemprov Jawa Tengah</span>
+                                <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">LaporGub! Jawa Tengah</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    Untuk permasalahan wilayah laut/pesisir 0–12 mil, kerusakan mangrove kawasan provinsi, atau sungai/drainase lintas Kota Semarang–Demak/Kendal.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-100 border border-slate-300">
+                                <span class="text-[11px] font-bold uppercase text-slate-700">Integrasi Nasional & Lintas Kewenangan</span>
+                                <h4 class="font-display font-bold text-base text-slate-900 mt-0.5">SP4N-LAPOR! (lapor.go.id) & BBWS Pemali Juana</h4>
+                                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                    Sistem pengelolaan pengaduan pelayanan publik nasional yang dapat mendisposisikan aduan langsung ke Kementerian PUPR / BBWS (untuk tanggul laut nasional & sungai strategis).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between">
+                        <button onclick="navigateTo('sec-simulator')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Simulator
+                        </button>
+                        <button onclick="navigateTo('sec-kuis')" class="px-5 py-2.5 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white text-sm font-bold shadow transition">
+                            Ke Kuis Evaluasi Akhir <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- SECTION 9: KUIS EVALUASI AKHIR & RANGKUMAN                -->
+            <!-- ========================================================= -->
+            <section id="sec-kuis" class="section-panel space-y-6">
+                <!-- Rangkuman Modul -->
+                <div class="bg-gradient-to-br from-[#450717] via-[#781630] to-[#9f1239] text-white rounded-3xl p-6 sm:p-8 shadow-md">
+                    <span class="inline-block px-3 py-1 rounded-lg bg-sand-500/20 text-sand-200 border border-sand-400/30 text-xs font-bold mb-2">
+                        RANGKUMAN INTI MODUL
+                    </span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl mb-3">Poin Kunci yang Wajib Diingat</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-rose-100">
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                            <strong class="text-sand-300 block mb-1">1. Keterkaitan Masalah</strong>
+                            Sampah pesisir yang menyumbat drainase dan saringan rumah pompa menjadi faktor pemicu meluasnya banjir rob di Semarang Utara, Genuk, dan Tugu.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                            <strong class="text-amber-200 block mb-1">2. Batas Kewenangan</strong>
+                            Pemkot mengurus drainase lokal, rumah pompa kota, & sampah kota; Pemprov mengurus laut 0–12 mil & lintas daerah; Pusat mengurus tanggul laut nasional & sungai strategis.
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+                            <strong class="text-rose-200 block mb-1">3. Aduan Tepat Sasaran</strong>
+                            Partisipasi masyarakat dan pengawasan publik akan efektif apabila dilaporkan melalui kanal resmi sesuai instansi yang berwenang.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuis Evaluasi Akhir -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-maroon-100 text-maroon-800 text-xs font-bold mb-2">
+                                <i class="fa-solid fa-award mr-1.5"></i>EVALUASI PEMAHAMAN AKHIR
+                            </span>
+                            <h2 class="font-display font-bold text-2xl text-slate-900">Kuis Evaluasi Komprehensif (6 Soal)</h2>
+                            <p class="text-sm text-slate-600 mt-1">Selesaikan seluruh soal evaluasi di bawah ini untuk memperoleh skor akhir dan kunci pembahasannya.</p>
+                        </div>
+                        <span class="px-4 py-2 rounded-2xl bg-maroon-50 text-maroon-800 border border-maroon-200 text-xs font-bold">
+                            Ambang Lulus: 75 Poin
+                        </span>
+                    </div>
+
+                    <div id="quiz-container" class="mt-6 space-y-6">
+                        <!-- Soal Kuis Evaluasi di-render lewat JS -->
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                        <button id="submit-quiz-btn" onclick="submitFinalQuiz()" class="px-6 py-3 rounded-xl bg-maroon-800 hover:bg-maroon-900 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim & Lihat Nilai Akhir</span>
+                        </button>
+                        <button onclick="resetFinalQuiz()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Ulangi Kuis</span>
+                        </button>
+                    </div>
+
+                    <!-- Hasil Kuis Akhir -->
+                    <div id="quiz-result" class="hidden mt-6 p-6 rounded-2xl border-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span id="quiz-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase mb-2"></span>
+                                <p id="quiz-score-display" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900"></p>
+                                <p id="quiz-feedback-text" class="text-sm text-slate-700 mt-1.5"></p>
+                            </div>
+                            <div class="text-center p-4 rounded-2xl bg-white/80 border border-slate-200 shrink-0">
+                                <i id="quiz-trophy-icon" class="fa-solid fa-trophy text-3xl text-sand-500 mb-1"></i>
+                                <p class="text-xs font-bold text-slate-600">Evaluasi Selesai</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Footer -->
+            <footer class="mt-12 pt-6 border-t border-slate-200 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>
+                    <p class="font-semibold text-slate-700">Implementasi Asas Desentralisasi & Kewenangan Daerah Otonom</p>
+                    <p>Penanganan Banjir Rob serta Pengelolaan Sampah Pesisir Kota Semarang • Fakultas Hukum UNWAHAS</p>
+                </div>
+                <div class="text-slate-400">
+                    Penyusun: Dhea Rachma Vellisya • 2026/2027
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Custom Toast Notification (Pengganti alert()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 max-w-sm bg-maroon-950 text-white px-4 py-3 rounded-2xl shadow-2xl border border-maroon-800 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-sand-400 text-lg"></i>
+        <p id="toast-message" class="text-xs sm:text-sm font-medium"></p>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // =========================================================================
+        // 1. DATA PRE-TEST, SIMULATOR, DAN KUIS EVALUASI
+        // =========================================================================
+        const pretestQuestions = [
+            {
+                q: "Apa dasar konstitusional yang menegaskan pembagian wilayah negara kesatuan ke dalam daerah provinsi dan kabupaten/kota yang mengatur urusannya sendiri menurut asas otonomi?",
+                options: [
+                    "Pasal 18 UUD NRI Tahun 1945",
+                    "Pasal 28H UUD NRI Tahun 1945",
+                    "Pasal 33 ayat (3) UUD NRI Tahun 1945",
+                    "Pasal 1 ayat (1) UUD NRI Tahun 1945"
+                ],
+                answer: 0,
+                explanation: "Pasal 18 UUD NRI Tahun 1945 menjadi landasan konstitusional otonomi daerah dan asas desentralisasi dalam bingkai Negara Kesatuan Republik Indonesia."
+            },
+            {
+                q: "Menurut Pasal 1 angka 8 UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, yang dimaksud dengan asas desentralisasi adalah...",
+                options: [
+                    "Pelimpahan wewenang dari Gubernur kepada Bupati/Wali Kota",
+                    "Penyerahan Urusan Pemerintahan oleh Pemerintah Pusat kepada daerah otonom berdasarkan Asas Otonomi",
+                    "Penugasan dari Pemerintah Pusat kepada desa untuk melaksanakan proyek tertentu",
+                    "Pemusatan seluruh kewenangan pesisir di tangan kementerian terkait"
+                ],
+                answer: 1,
+                explanation: "Pasal 1 angka 8 UU No. 23 Tahun 2014 mendefinisikan desentralisasi sebagai penyerahan Urusan Pemerintahan oleh Pemerintah Pusat kepada daerah otonom berdasarkan Asas Otonomi."
+            },
+            {
+                q: "Tiga kecamatan pesisir di Kota Semarang yang menjadi fokus utama persoalan banjir rob dan penumpukan sampah pesisir adalah...",
+                options: [
+                    "Tembalang, Banyumanik, dan Gunungpati",
+                    "Semarang Tengah, Semarang Selatan, dan Candisari",
+                    "Semarang Utara, Genuk, dan Tugu",
+                    "Pedurungan, Gayamsari, dan Mijen"
+                ],
+                answer: 2,
+                explanation: "Semarang Utara, Genuk, dan Tugu berada langsung di garis pesisir utara Kota Semarang sehingga paling terdampak banjir rob dan akumulasi sampah pesisir."
+            },
+            {
+                q: "Mengapa penumpukan sampah pesisir berpengaruh langsung terhadap parahnya banjir rob di Kota Semarang?",
+                options: [
+                    "Karena sampah meningkatkan kadar garam air laut secara drastis",
+                    "Karena sampah menyumbat saluran drainase dan merusak saringan/turbin rumah pompa pengendali banjir",
+                    "Karena sampah membuat tanggul laut bergeser ke tengah laut",
+                    "Karena sampah menghentikan curah hujan di wilayah hulu"
+                ],
+                answer: 1,
+                explanation: "Sampah menyumbat saluran drainase lokal dan tersangkut pada saringan rumah pompa sehingga air pasang dan limpasan hujan tidak dapat segera dipompa ke laut."
+            },
+            {
+                q: "Instansi manakah yang berwenang mengelola wilayah perairan laut dan pesisir sejauh 0 sampai 12 mil laut dari garis pantai?",
+                options: [
+                    "Pemerintah Kelurahan setempat",
+                    "Pemerintah Kota Semarang",
+                    "Pemerintah Provinsi Jawa Tengah",
+                    "Rukun Warga (RW) pesisir"
+                ],
+                answer: 2,
+                explanation: "Berdasarkan UU No. 23 Tahun 2014, kewenangan pengelolaan ruang laut 0–12 mil berada pada Pemerintah Provinsi (Pemprov Jawa Tengah)."
+            }
+        ];
+
+        const simulatorScenarios = [
+            {
+                id: 0,
+                title: "Kasus 1: Rumah Pompa Lokal & Drainase Tersumbat Sampah di Semarang Utara",
+                location: "Kelurahan Bandarharjo, Kecamatan Semarang Utara",
+                description: "Saat air laut mulai pasang (rob), saluran drainase permukiman meluap karena dipenuhi sampah plastik rumah tangga. Selain itu, saringan (trash rack) pada rumah pompa pengendali banjir tingkat kota tertutup tumpukan sampah sehingga pompa tidak bekerja optimal.",
+                question: "Berdasarkan pembagian urusan pemerintahan konkuren, instansi manakah yang memiliki kewenangan utama menangani kasus ini?",
+                options: [
+                    { key: "pusat", label: "Pemerintah Pusat (Kementerian PUPR / KLHK)" },
+                    { key: "provinsi", label: "Pemerintah Provinsi Jawa Tengah" },
+                    { key: "kota", label: "Pemerintah Kota Semarang (DPU & DLH Kota Semarang)" }
+                ],
+                correct: "kota",
+                analysis: "Tepat! Pengelolaan sampah skala kota, pembersihan saluran drainase lokal/sekunder, serta operasional dan pemeliharaan rumah pompa kota merupakan urusan konkuren wajib yang menjadi kewenangan Pemerintah Kota Semarang (melalui DPU dan DLH Kota Semarang) sesuai UU No. 23 Tahun 2014 dan Perda Kota Semarang."
+            },
+            {
+                id: 1,
+                title: "Kasus 2: Kerusakan Konstruksi Tanggul Laut Proyek Strategis Nasional",
+                location: "Pesisir Terboyo / Kawasan Proyek Tanggul Laut Semarang–Demak",
+                description: "Ditemukan rembesan dan kerusakan struktur pada tanggul laut raksasa yang merupakan bagian dari Proyek Strategis Nasional (PSN) pengendali rob lintas wilayah Semarang–Demak.",
+                question: "Siapakah yang berwenang melakukan perbaikan konstruksi tanggul laut strategis nasional tersebut?",
+                options: [
+                    { key: "pusat", label: "Pemerintah Pusat (Kementerian PUPR / BBWS Pemali Juana)" },
+                    { key: "provinsi", label: "Pemerintah Provinsi Jawa Tengah" },
+                    { key: "kota", label: "Pemerintah Kota Semarang" }
+                ],
+                correct: "pusat",
+                analysis: "Benar! Infrastruktur pengendali banjir dan pengamanan pantai yang berskala strategis nasional serta lintas kabupaten/kota berada di bawah kewenangan Pemerintah Pusat melalui Kementerian Pekerjaan Umum dan Perumahan Rakyat (PUPR) cq. BBWS Pemali Juana."
+            },
+            {
+                id: 2,
+                title: "Kasus 3: Pencemaran Sampah & Kerusakan Mangrove di Perairan 2 Mil Laut",
+                location: "Perairan Pesisir Kecamatan Tugu (Jarak ± 2 Mil dari Garis Pantai)",
+                description: "Nelayan pesisir Mangkang melaporkan adanya limbah sampah dalam jumlah besar dan perusakan zona konservasi mangrove di perairan laut berjarak sekitar 2 mil dari garis pantai.",
+                question: "Instansi manakah yang berwenang atas pengelolaan wilayah perairan laut 0–12 mil tersebut?",
+                options: [
+                    { key: "pusat", label: "Pemerintah Pusat" },
+                    { key: "provinsi", label: "Pemerintah Provinsi Jawa Tengah (DKP & DLHK Jateng)" },
+                    { key: "kota", label: "Pemerintah Kota Semarang" }
+                ],
+                correct: "provinsi",
+                analysis: "Tepat sekali! Sesuai Pasal 27 UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, Pemerintah Daerah Provinsi diberi kewenangan mengelola sumber daya alam di laut paling jauh 12 mil laut diukur dari garis pantai ke arah laut lepas."
+            },
+            {
+                id: 3,
+                title: "Kasus 4: Penegakan Sanksi Pembuang Sampah ke Sungai Kota di Genuk",
+                location: "Saluran Penghubung Permukiman Kecamatan Genuk",
+                description: "Sejumlah oknum warga dan pelaku usaha kecil kedapatan membuang karung sampah secara rutin ke saluran penghubung di Kecamatan Genuk yang memicu penyumbatan aliran air saat rob.",
+                question: "Siapakah yang berwenang menegakkan Perda Pengelolaan Sampah dan menjatuhkan sanksi setempat?",
+                options: [
+                    { key: "pusat", label: "Pemerintah Pusat" },
+                    { key: "provinsi", label: "Pemerintah Provinsi Jawa Tengah" },
+                    { key: "kota", label: "Pemerintah Kota Semarang (Satpol PP & DLH Kota Semarang)" }
+                ],
+                correct: "kota",
+                analysis: "Benar! Penegakan Peraturan Daerah Kota Semarang terkait pengelolaan sampah dan ketertiban umum di wilayah kota merupakan kewenangan Pemerintah Kota Semarang melalui Satpol PP dan Dinas Lingkungan Hidup (DLH) Kota Semarang."
+            },
+            {
+                id: 4,
+                title: "Kasus 5: Pendangkalan Sungai Lintas Kota Semarang – Kabupaten Demak",
+                location: "Aliran Sungai Perbatasan Genuk (Semarang) dan Sayung (Demak)",
+                description: "Aliran sungai yang melintasi batas administratif antara Kecamatan Genuk (Kota Semarang) dan Kecamatan Sayung (Kabupaten Demak) mengalami pendangkalan dan penuh sampah sehingga memperparah genangan rob kedua wilayah.",
+                question: "Jika sungai tersebut merupakan sungai lintas kabupaten/kota dalam satu provinsi, instansi mana yang berwenang mengoordinasikan penanganannya?",
+                options: [
+                    { key: "pusat", label: "Pemerintah Pusat" },
+                    { key: "provinsi", label: "Pemerintah Provinsi Jawa Tengah (Dinas PUSDATARU Jateng)" },
+                    { key: "kota", label: "Pemerintah Kota Semarang secara sepihak" }
+                ],
+                correct: "provinsi",
+                analysis: "Tepat! Pengelolaan sumber daya air dan sungai yang melintasi dua kabupaten/kota dalam satu daerah provinsi (Kota Semarang dan Kabupaten Demak) menjadi kewenangan Pemerintah Provinsi Jawa Tengah."
+            }
+        ];
+
+        const finalQuizQuestions = [
+            {
+                q: "Dalam bingkai Negara Kesatuan Republik Indonesia (Pasal 18 UUD NRI Tahun 1945), hubungan kewenangan antara Pemkot Semarang, Pemprov Jateng, dan Pemerintah Pusat bersifat...",
+                options: [
+                    "Mutlak terpisah tanpa koordinasi",
+                    "Terbagi berdasarkan urusan pemerintahan konkuren dengan garis batas yang jelas",
+                    "Seluruhnya dikendalikan penuh oleh Pemerintah Kota",
+                    "Bergantung sepenuhnya pada kebijakan swasta"
+                ],
+                answer: 1,
+                explanation: "Otonomi daerah berjalan dalam kerangka NKRI dengan pembagian urusan pemerintahan konkuren (Pusat, Provinsi, Kabupaten/Kota) agar tidak tumpang tindih."
+            },
+            {
+                q: "Urusan pemerintahan konkuren apa yang menjadi dasar utama kewenangan Pemkot Semarang dalam menangani banjir rob lokal dan sampah pesisir?",
+                options: [
+                    "Urusan Pertahanan dan Keamanan",
+                    "Urusan Pekerjaan Umum/Penataan Ruang serta Urusan Lingkungan Hidup",
+                    "Urusan Moneter dan Fiskal Nasional",
+                    "Urusan Politik Luar Negeri"
+                ],
+                answer: 1,
+                explanation: "Penanganan drainase/pompa banjir masuk dalam bidang Pekerjaan Umum dan Penataan Ruang, sedangkan pengelolaan sampah masuk dalam bidang Lingkungan Hidup."
+            },
+            {
+                q: "Undang-undang yang secara khusus mengatur pengelolaan sampah dari sumber hingga pemrosesan akhir serta pembagian tugas pemerintah pusat dan daerah adalah...",
+                options: [
+                    "UU No. 18 Tahun 2008",
+                    "UU No. 5 Tahun 1960",
+                    "UU No. 11 Tahun 2008",
+                    "UU No. 1 Tahun 1974"
+                ],
+                answer: 0,
+                explanation: "UU No. 18 Tahun 2008 merupakan payung hukum nasional tentang Pengelolaan Sampah."
+            },
+            {
+                q: "Apabila warga Semarang Utara menemukan rumah pompa lokal mati saat air laut mulai pasang dan saluran drainase penuh sampah, kanal aduan yang paling tepat dan cepat dituju adalah...",
+                options: [
+                    "Kementerian Luar Negeri",
+                    "Kanal Pengaduan Pemkot Semarang / Call Center 112 / DPU & DLH Kota Semarang",
+                    "Dinas Kehutanan Provinsi lain",
+                    "Badan Pemeriksa Keuangan"
+                ],
+                answer: 1,
+                explanation: "Operasional rumah pompa kota dan drainase lokal merupakan kewenangan Pemkot Semarang sehingga harus dilaporkan melalui kanal aduan resmi Pemkot Semarang."
+            },
+            {
+                q: "Mengapa literasi masyarakat mengenai batas kewenangan pemerintah sangat penting dalam pengawasan publik?",
+                options: [
+                    "Agar masyarakat tidak perlu lagi menjaga kebersihan lingkungan",
+                    "Agar aspirasi dan pengaduan warga dialamatkan ke instansi yang tepat sehingga cepat ditindaklanjuti",
+                    "Agar semua proyek pusat diambil alih oleh kecamatan",
+                    "Agar pemerintah daerah terbebas dari pengawasan warga"
+                ],
+                answer: 1,
+                explanation: "Pengaduan yang salah alamat sering menghambat respons birokrasi. Memahami batas kewenangan membuat partisipasi dan pengawasan publik jauh lebih efektif."
+            },
+            {
+                q: "Langkah pertama yang harus dilakukan warga dalam alur pengaduan permasalahan banjir rob dan sampah pesisir adalah...",
+                options: [
+                    "Langsung memblokir jalan raya",
+                    "Mengidentifikasi objek masalah, lokasi spesifik, dan dokumentasi bukti visual (foto/video & waktu)",
+                    "Menunggu air surut selama berbulan-bulan tanpa melapor",
+                    "Menghapus seluruh bukti kejadian"
+                ],
+                answer: 1,
+                explanation: "Identifikasi objek masalah (untuk menentukan kewenangan) serta dokumentasi visual yang akurat merupakan langkah awal agar laporan dapat segera diverifikasi petugas."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT & PROGRESS TRACKING
+        // =========================================================================
+        const visitedSections = new Set(['sec-sampul']);
+        const totalSections = 9;
+        let currentSimIndex = 0;
+        const simAnswers = {};
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            } else if (type === 'warning') {
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-sand-400 text-lg';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-info text-rose-300 text-lg';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function updateProgress() {
+            const percentage = Math.round((visitedSections.size / totalSections) * 100);
+            document.getElementById('sidebar-progress-text').textContent = `${percentage}%`;
+            document.getElementById('mobile-progress-text').textContent = `${percentage}%`;
+            document.getElementById('sidebar-progress-bar').style.width = `${percentage}%`;
+
+            const statusLabel = document.getElementById('progress-status-label');
+            if (percentage === 100) {
+                statusLabel.textContent = "Luar biasa! Seluruh bagian modul telah diakses.";
+                statusLabel.classList.replace('text-rose-200/80', 'text-amber-300');
+            } else {
+                statusLabel.textContent = `${visitedSections.size} dari ${totalSections} bagian telah dibuka.`;
+            }
+
+            // Update checkmarks di sidebar
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const target = btn.getAttribute('data-target');
+                const icon = btn.querySelector('.check-icon');
+                if (visitedSections.has(target)) {
+                    icon.className = 'fa-solid fa-circle-check text-xs check-icon text-sand-300';
+                }
+            });
+        }
+
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.section-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            const targetPanel = document.getElementById(sectionId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+                visitedSections.add(sectionId);
+                updateProgress();
+            }
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                if (btn.getAttribute('data-target') === sectionId) {
+                    btn.classList.remove('text-rose-100', 'hover:bg-maroon-900', 'hover:text-white');
+                    btn.classList.add('bg-maroon-700', 'text-white', 'shadow-md');
+                } else {
+                    btn.classList.remove('bg-maroon-700', 'text-white', 'shadow-md');
+                    btn.classList.add('text-rose-100', 'hover:bg-maroon-900', 'hover:text-white');
+                }
+            });
+
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 3. INTERAKTIVITAS ACCORDION & FILTER BAB 3
+        // =========================================================================
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            item.classList.toggle('open');
+        }
+
+        function filterAuthority(level) {
+            document.querySelectorAll('.auth-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-maroon-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById(`auth-btn-${level}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+                activeBtn.classList.add('bg-maroon-900', 'text-white');
+            }
+
+            document.querySelectorAll('.authority-card').forEach(card => {
+                if (level === 'all' || card.getAttribute('data-level') === level) {
+                    card.classList.remove('hidden', 'opacity-40');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. MOBILE SIDEBAR HANDLERS
+        // =========================================================================
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+        function openMobileSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileSidebar);
+        closeSidebarBtn.addEventListener('click', closeMobileSidebar);
+        backdrop.addEventListener('click', closeMobileSidebar);
+
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                navigateTo(btn.getAttribute('data-target'));
+            });
+        });
+
+        // =========================================================================
+        // 5. RENDER & LOGIKA PRE-TEST
+        // =========================================================================
+        function renderPretest() {
+            const container = document.getElementById('pretest-container');
+            container.innerHTML = pretestQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="pretest-q-${qIdx}">
+                    <p class="font-bold text-sm sm:text-base text-slate-900">
+                        <span class="inline-block px-2 py-0.5 rounded bg-maroon-800 text-white text-xs mr-2">Soal ${qIdx + 1}</span>
+                        ${item.q}
+                    </p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-maroon-400 cursor-pointer transition text-xs sm:text-sm">
+                                <input type="radio" name="pretest_${qIdx}" value="${oIdx}" class="mt-1 accent-maroon-800">
+                                <span class="text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="pretest-exp-${qIdx}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitPretest() {
+            let score = 0;
+            let unanswered = 0;
+
+            pretestQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="pretest_${qIdx}"]:checked`);
+                if (!selected) unanswered++;
+            });
+
+            if (unanswered > 0) {
+                showToast(`Masih ada ${unanswered} soal Pre-Test yang belum dijawab.`, 'warning');
+                return;
+            }
+
+            pretestQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="pretest_${qIdx}"]:checked`);
+                const val = parseInt(selected.value, 10);
+                const expBox = document.getElementById(`pretest-exp-${qIdx}`);
+                expBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+                if (val === item.answer) {
+                    score += 20;
+                    expBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Benar!</strong> ${item.explanation}`;
+                } else {
+                    expBox.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark mr-1"></i> Kurang Tepat.</strong> Jawaban benar: <em>${item.options[item.answer]}</em>. ${item.explanation}`;
+                }
+            });
+
+            const resultDiv = document.getElementById('pretest-result');
+            document.getElementById('pretest-score-display').textContent = `${score} / 100`;
+            const feedback = document.getElementById('pretest-feedback-text');
+            if (score >= 80) {
+                feedback.textContent = "Pemahaman awal Anda sangat baik! Silakan perdalam detail yuridis dan matriks kewenangan di Bab 1–4.";
+            } else if (score >= 60) {
+                feedback.textContent = "Pemahaman awal cukup baik. Mari pelajari Bab 1–4 untuk memperjelas batas kewenangan antartingkat pemerintahan.";
+            } else {
+                feedback.textContent = "Hasil diagnostik menunjukkan perlunya pendalaman materi. Yuk baca Bab 1–4 secara bertahap!";
+            }
+
+            resultDiv.classList.remove('hidden');
+            showToast('Hasil Pre-Test berhasil diperiksa!', 'success');
+        }
+
+        function resetPretest() {
+            document.getElementById('pretest-result').classList.add('hidden');
+            renderPretest();
+            showToast('Pre-Test telah diatur ulang.', 'info');
+        }
+
+        // =========================================================================
+        // 6. RENDER & LOGIKA SIMULATOR KEWENANGAN DESENTRALISASI
+        // =========================================================================
+        function renderSimulatorTabs() {
+            const tabsContainer = document.getElementById('sim-scenario-tabs');
+            tabsContainer.innerHTML = simulatorScenarios.map((sc, idx) => {
+                const isSolved = simAnswers[idx] !== undefined;
+                const isActive = idx === currentSimIndex;
+                let btnClass = "px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ";
+                if (isActive) {
+                    btnClass += "bg-maroon-900 text-white border-maroon-900 shadow";
+                } else if (isSolved) {
+                    btnClass += "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
+                } else {
+                    btnClass += "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+                }
+
+                return `
+                    <button onclick="selectScenario(${idx})" class="${btnClass}">
+                        <span>Kasus ${idx + 1}</span>
+                        ${isSolved ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const completedCount = Object.keys(simAnswers).length;
+            document.getElementById('sim-completed-count').textContent = completedCount;
+        }
+
+        function selectScenario(idx) {
+            currentSimIndex = idx;
+            renderSimulatorTabs();
+            renderActiveScenario();
+        }
+
+        function renderActiveScenario() {
+            const sc = simulatorScenarios[currentSimIndex];
+            const card = document.getElementById('sim-active-card');
+            const chosenKey = simAnswers[currentSimIndex];
+
+            let feedbackHTML = '';
+            if (chosenKey) {
+                const isCorrect = chosenKey === sc.correct;
+                feedbackHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-amber-400 text-amber-950'} space-y-2">
+                        <div class="flex items-center gap-2 font-display font-bold text-base">
+                            <i class="fa-solid ${isCorrect ? 'fa-circle-check text-emerald-600' : 'fa-circle-exclamation text-amber-600'} text-lg"></i>
+                            <span>${isCorrect ? 'Analisis Tepat!' : 'Belum Tepat — Perhatikan Garis Batas Kewenangan'}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed">${sc.analysis}</p>
+                        ${currentSimIndex < simulatorScenarios.length - 1 ? `
+                            <div class="pt-2">
+                                <button onclick="selectScenario(${currentSimIndex + 1})" class="px-4 py-2 rounded-xl bg-maroon-800 text-white text-xs font-bold hover:bg-maroon-900 transition">
+                                    Lanjut ke Kasus ${currentSimIndex + 2} <i class="fa-solid fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-maroon-100 text-maroon-900 text-xs font-bold">
+                        <i class="fa-solid fa-location-dot mr-1"></i> ${sc.location}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">Skenario ${currentSimIndex + 1} dari ${simulatorScenarios.length}</span>
+                </div>
+
+                <div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">${sc.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed bg-white p-4 rounded-xl border border-slate-200">
+                        ${sc.description}
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <p class="font-bold text-sm text-slate-900">${sc.question}</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        ${sc.options.map(opt => {
+                            let optStyle = "w-full text-left p-4 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-center justify-between ";
+                            if (chosenKey === opt.key) {
+                                optStyle += opt.key === sc.correct
+                                    ? "bg-emerald-600 text-white border-emerald-600 shadow"
+                                    : "bg-rose-600 text-white border-rose-600 shadow";
+                            } else if (chosenKey && opt.key === sc.correct) {
+                                optStyle += "bg-emerald-50 text-emerald-900 border-emerald-500";
+                            } else {
+                                optStyle += "bg-white text-slate-800 border-slate-200 hover:border-maroon-500 hover:bg-maroon-50/40";
+                            }
+                            return `
+                                <button onclick="answerScenario('${opt.key}')" class="${optStyle}">
+                                    <span>${opt.label}</span>
+                                    <i class="fa-solid fa-chevron-right opacity-60"></i>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                ${feedbackHTML}
+            `;
+        }
+
+        function answerScenario(key) {
+            simAnswers[currentSimIndex] = key;
+            renderSimulatorTabs();
+            renderActiveScenario();
+            const isCorrect = key === simulatorScenarios[currentSimIndex].correct;
+            showToast(isCorrect ? 'Pilihan kewenangan tepat!' : 'Cek analisis dasar hukum di bawah pilihan.', isCorrect ? 'success' : 'warning');
+        }
+
+        // =========================================================================
+        // 7. RENDER & LOGIKA KUIS EVALUASI AKHIR
+        // =========================================================================
+        function renderFinalQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = finalQuizQuestions.map((item, qIdx) => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="quiz-q-${qIdx}">
+                    <p class="font-bold text-sm sm:text-base text-slate-900">
+                        <span class="inline-block px-2 py-0.5 rounded bg-maroon-800 text-white text-xs mr-2">Nomor ${qIdx + 1}</span>
+                        ${item.q}
+                    </p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-maroon-500 cursor-pointer transition text-xs sm:text-sm">
+                                <input type="radio" name="finalquiz_${qIdx}" value="${oIdx}" class="mt-1 accent-maroon-800">
+                                <span class="text-slate-700">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="quiz-exp-${qIdx}" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+                </div>
+            `).join('');
+        }
+
+        function submitFinalQuiz() {
+            let correctCount = 0;
+            let unanswered = 0;
+
+            finalQuizQuestions.forEach((_, qIdx) => {
+                const selected = document.querySelector(`input[name="finalquiz_${qIdx}"]:checked`);
+                if (!selected) unanswered++;
+            });
+
+            if (unanswered > 0) {
+                showToast(`Harap lengkapi ${unanswered} soal evaluasi yang masih kosong.`, 'warning');
+                return;
+            }
+
+            finalQuizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="finalquiz_${qIdx}"]:checked`);
+                const val = parseInt(selected.value, 10);
+                const expBox = document.getElementById(`quiz-exp-${qIdx}`);
+                expBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+
+                if (val === item.answer) {
+                    correctCount++;
+                    expBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Tepat!</strong> ${item.explanation}`;
+                } else {
+                    expBox.classList.add('bg-rose-50', 'text-rose-900', 'border', 'border-rose-200');
+                    expBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark mr-1"></i> Kurang Tepat.</strong> Kunci jawaban: <em>${item.options[item.answer]}</em>. ${item.explanation}`;
+                }
+            });
+
+            const finalScore = Math.round((correctCount / finalQuizQuestions.length) * 100);
+            const resultCard = document.getElementById('quiz-result');
+            const statusBadge = document.getElementById('quiz-status-badge');
+            const scoreDisplay = document.getElementById('quiz-score-display');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            const trophyIcon = document.getElementById('quiz-trophy-icon');
+
+            resultCard.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-amber-50', 'border-amber-400');
+            statusBadge.classList.remove('bg-emerald-600', 'text-white', 'bg-amber-500', 'text-ocean-950');
+
+            scoreDisplay.textContent = `Nilai Akhir: ${finalScore} / 100 (${correctCount} dari ${finalQuizQuestions.length} Benar)`;
+
+            if (finalScore >= 75) {
+                resultCard.classList.add('bg-emerald-50', 'border-emerald-400');
+                statusBadge.classList.add('bg-emerald-600', 'text-white');
+                statusBadge.textContent = "LULUS PEMAHAMAN MODUL";
+                feedbackText.textContent = "Selamat! Anda telah memahami implementasi asas desentralisasi, batas kewenangan antarlevel pemerintahan, serta alur pengaduan publik di kawasan pesisir Kota Semarang.";
+                trophyIcon.className = "fa-solid fa-trophy text-3xl text-sand-500 mb-1";
+            } else {
+                resultCard.classList.add('bg-amber-50', 'border-amber-400');
+                statusBadge.classList.add('bg-amber-500', 'text-ocean-950');
+                statusBadge.textContent = "PERLU PENDALAMAN KEMBALI";
+                feedbackText.textContent = "Skor Anda belum mencapai ambang batas 75. Silakan tinjau kembali pembahasan kunci jawaban di atas atau pelajari ulang Bab 2 dan Bab 3.";
+                trophyIcon.className = "fa-solid fa-book-open-reader text-3xl text-amber-600 mb-1";
+            }
+
+            showToast(`Nilai evaluasi akhir Anda: ${finalScore}`, finalScore >= 75 ? 'success' : 'warning');
+        }
+
+        function resetFinalQuiz() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderFinalQuiz();
+            showToast('Kuis Evaluasi Akhir telah diatur ulang.', 'info');
+        }
+
+        // =========================================================================
+        // 8. INISIALISASI HALAMAN
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPretest();
+            renderSimulatorTabs();
+            renderActiveScenario();
+            renderFinalQuiz();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
